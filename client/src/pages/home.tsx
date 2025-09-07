@@ -619,7 +619,7 @@ export default function Home() {
             Demonstração grátis e sem compromisso. Veja como o sistema funciona na sua empresa em minutos.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div className="flex justify-center mb-8">
             <Button 
               variant="secondary" 
               size="lg" 
@@ -629,16 +629,6 @@ export default function Home() {
             >
               <Rocket className="mr-2 h-5 w-5" />
               Quero demonstração grátis agora
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 text-lg px-8 py-4"
-              onClick={() => handleCTAClick('final-falar-consultor')}
-              data-testid="button-falar-consultor"
-            >
-              <Phone className="mr-2 h-5 w-5" />
-              Falar com consultor
             </Button>
           </div>
           
