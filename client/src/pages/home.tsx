@@ -865,6 +865,7 @@ export default function Home() {
                       <Input 
                         placeholder="Seu nome completo" 
                         {...field} 
+                        className="text-black"
                         data-testid="input-nome"
                       />
                     </FormControl>
@@ -883,6 +884,7 @@ export default function Home() {
                       <Input 
                         placeholder="(00) 00000-0000" 
                         {...field} 
+                        className="text-black"
                         data-testid="input-telefone"
                       />
                     </FormControl>
