@@ -26,6 +26,7 @@ import {
   Menu,
 } from "lucide-react";
 import mockupImage from "@assets/sistema-navi-vendas.jpg";
+import originalMockup from "@assets/mockup-original.png";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -153,7 +154,7 @@ export default function Home() {
             
             <div className="relative">
               <img 
-                src={mockupImage} 
+                src={originalMockup} 
                 alt="GT SYSTEM PDV rodando em computador, tablet, celular e maquininhas" 
                 className="w-full h-auto rounded-2xl shadow-2xl"
                 data-testid="img-hero-mockup"
