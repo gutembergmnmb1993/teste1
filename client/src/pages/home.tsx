@@ -168,10 +168,18 @@ export default function Home() {
                 <span className="text-primary">GT SYSTEM PDV</span>
               </h1>
               
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed" data-testid="text-subtitle">
-                O sistema ideal para MEIs, micro e pequenas empresas do varejo, bares e restaurantes. 
+              <p className="text-xl text-muted-foreground mb-6 leading-relaxed" data-testid="text-subtitle">
+                O sistema ideal para <strong className="text-foreground">todos os tipos de negócios</strong>: MEIs, varejo, bares, restaurantes, lanchonetes e muito mais. 
                 Controle total do seu negócio em uma plataforma moderna e fácil de usar.
               </p>
+              
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 mb-8" data-testid="card-preco-destaque">
+                <div className="text-center">
+                  <p className="text-sm text-muted-foreground mb-1">A partir de</p>
+                  <p className="text-3xl font-bold text-primary mb-1">R$ 99,00</p>
+                  <p className="text-sm font-medium text-primary">💰 Melhor preço da região</p>
+                </div>
+              </div>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
                 <Button 
@@ -277,6 +285,78 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-bold mb-4">Multiplataforma</h3>
               <p className="text-muted-foreground">Use em computador, tablet, celular e maquininhas</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Business Types Section */}
+      <section className="section-spacing bg-primary/5" data-testid="section-tipos-negocio">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-tipos-negocio">
+              Ideal para Todos os Tipos de Negócios
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8" data-testid="text-tipos-negocio-subtitle">
+              Não importa o seu segmento, o GT SYSTEM se adapta perfeitamente às necessidades do seu negócio
+            </p>
+            
+            <div className="bg-primary text-primary-foreground rounded-lg p-6 inline-block mb-8" data-testid="card-preco-principal">
+              <div className="text-center">
+                <p className="text-sm mb-2 opacity-90">Sistema completo a partir de</p>
+                <p className="text-4xl font-bold mb-2">R$ 99,00</p>
+                <p className="text-lg font-semibold">💰 Melhor preço da região</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="p-6 text-center border border-border" data-testid="card-negocio-restaurante">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Utensils className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="font-bold mb-2">Restaurantes & Bares</h3>
+              <p className="text-sm text-muted-foreground">Controle de mesas, comandas e delivery</p>
+            </Card>
+            
+            <Card className="p-6 text-center border border-border" data-testid="card-negocio-varejo">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Boxes className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="font-bold mb-2">Varejo & Lojas</h3>
+              <p className="text-sm text-muted-foreground">Gestão de estoque e vendas no balcão</p>
+            </Card>
+            
+            <Card className="p-6 text-center border border-border" data-testid="card-negocio-lanchonete">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <QrCode className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="font-bold mb-2">Lanchonetes & Fast Food</h3>
+              <p className="text-sm text-muted-foreground">Pedidos rápidos com menu digital</p>
+            </Card>
+            
+            <Card className="p-6 text-center border border-border" data-testid="card-negocio-mei">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <DollarSign className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="font-bold mb-2">MEI & Autônomos</h3>
+              <p className="text-sm text-muted-foreground">Solução completa para pequenos negócios</p>
+            </Card>
+            
+            <Card className="p-6 text-center border border-border" data-testid="card-negocio-delivery">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Bike className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="font-bold mb-2">Delivery & Marketplace</h3>
+              <p className="text-sm text-muted-foreground">Integração com iFood e outros apps</p>
+            </Card>
+            
+            <Card className="p-6 text-center border border-border" data-testid="card-negocio-servicos">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Headphones className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="font-bold mb-2">Prestação de Serviços</h3>
+              <p className="text-sm text-muted-foreground">Controle de orçamentos e agendamentos</p>
             </Card>
           </div>
         </div>
