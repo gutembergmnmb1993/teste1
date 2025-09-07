@@ -176,7 +176,7 @@ export default function Home() {
               <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 mb-8" data-testid="card-preco-destaque">
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground mb-1">A partir de</p>
-                  <p className="text-3xl font-bold text-primary mb-1">R$ 99,00</p>
+                  <p className="text-3xl font-bold text-primary mb-1">R$ 99,00<span className="text-lg">/mês</span></p>
                   <p className="text-sm font-medium text-primary">💰 Melhor preço da região</p>
                 </div>
               </div>
@@ -304,7 +304,7 @@ export default function Home() {
             <div className="bg-primary text-primary-foreground rounded-lg p-6 inline-block mb-8" data-testid="card-preco-principal">
               <div className="text-center">
                 <p className="text-sm mb-2 opacity-90">Sistema completo a partir de</p>
-                <p className="text-4xl font-bold mb-2">R$ 99,00</p>
+                <p className="text-4xl font-bold mb-2">R$ 99,00<span className="text-2xl">/mês</span></p>
                 <p className="text-lg font-semibold">💰 Melhor preço da região</p>
               </div>
             </div>
