@@ -38,7 +38,6 @@ import {
 } from "lucide-react";
 import mockupImage from "@assets/sistema-navi-vendas.jpg";
 import originalMockup from "@assets/mockup-original.png";
-import videoDemo from "@assets/pdv-demo-video.mp4";
 
 const demonstracaoSchema = z.object({
   nome: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
@@ -390,16 +389,15 @@ export default function Home() {
                 </div>
               </div>
               <div className="relative">
-                <video 
-                  className="w-full h-auto"
-                  controls
-                  preload="metadata"
-                  poster=""
+                <iframe
+                  className="w-full h-auto aspect-video"
+                  src="https://www.youtube.com/embed/D7dMttcnsBs"
+                  title="GT SYSTEM PDV - Demonstração"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
                   data-testid="video-demonstracao"
-                >
-                  <source src={videoDemo} type="video/mp4" />
-                  Seu navegador não suporta reprodução de vídeo.
-                </video>
+                ></iframe>
                 
                 <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 text-sm font-medium">
                   ▶️ Use no computador e celular
