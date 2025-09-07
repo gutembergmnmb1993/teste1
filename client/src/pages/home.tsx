@@ -393,7 +393,7 @@ export default function Home() {
             <Card className="p-8 shadow-lg border border-border" data-testid="testimonial-carlos">
               <div className="flex items-center mb-6">
                 <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
                   alt="Carlos Silva - Cliente satisfeito" 
                   className="w-12 h-12 rounded-full mr-4 object-cover"
                   data-testid="img-testimonial-carlos"
@@ -419,7 +419,7 @@ export default function Home() {
             <Card className="p-8 shadow-lg border border-border" data-testid="testimonial-maria">
               <div className="flex items-center mb-6">
                 <img 
-                  src="https://images.unsplash.com/photo-1494790108755-2616b612b2c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
                   alt="Maria Santos - Cliente satisfeita" 
                   className="w-12 h-12 rounded-full mr-4 object-cover"
                   data-testid="img-testimonial-maria"
@@ -445,7 +445,7 @@ export default function Home() {
             <Card className="p-8 shadow-lg border border-border" data-testid="testimonial-joao">
               <div className="flex items-center mb-6">
                 <img 
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                  src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
                   alt="João Oliveira - Cliente satisfeito" 
                   className="w-12 h-12 rounded-full mr-4 object-cover"
                   data-testid="img-testimonial-joao"
