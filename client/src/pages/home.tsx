@@ -711,7 +711,7 @@ export default function Home() {
           {/* Stats */}
           <div className="grid md:grid-cols-4 gap-8 mt-16 text-center" data-testid="section-stats">
             <div data-testid="stat-empresas">
-              <div className="text-3xl font-bold text-primary mb-2">5.000+</div>
+              <div className="text-3xl font-bold text-primary mb-2">500+</div>
               <div className="text-muted-foreground">Empresas ativas</div>
             </div>
             <div data-testid="stat-uptime">
