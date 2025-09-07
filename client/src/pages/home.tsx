@@ -230,66 +230,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Brands Section */}
-      <section className="py-16 bg-background border-b border-border" data-testid="section-brands">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-muted-foreground text-lg mb-8" data-testid="text-brands-subtitle">
-              Empresas que já confiam no GT SYSTEM PDV
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-60">
-            <div className="flex justify-center" data-testid="brand-farmacia-benvinda">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 mb-1">FARMÁCIA</div>
-                <div className="text-sm text-muted-foreground">BEM VINDA</div>
-              </div>
-            </div>
-            
-            <div className="flex justify-center" data-testid="brand-restaurante-dona-maria">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-red-600 mb-1">DONA MARIA</div>
-                <div className="text-sm text-muted-foreground">RESTAURANTE</div>
-              </div>
-            </div>
-            
-            <div className="flex justify-center" data-testid="brand-loja-elegancia">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600 mb-1">ELEGÂNCIA</div>
-                <div className="text-sm text-muted-foreground">BOUTIQUE</div>
-              </div>
-            </div>
-            
-            <div className="flex justify-center" data-testid="brand-padaria-sol-nascente">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-orange-600 mb-1">PADARIA</div>
-                <div className="text-sm text-muted-foreground">SOL NASCENTE</div>
-              </div>
-            </div>
-            
-            <div className="flex justify-center" data-testid="brand-bar-amigos">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-1">BAR DOS</div>
-                <div className="text-sm text-muted-foreground">AMIGOS</div>
-              </div>
-            </div>
-            
-            <div className="flex justify-center" data-testid="brand-supermercado-economia">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-indigo-600 mb-1">SUPER</div>
-                <div className="text-sm text-muted-foreground">ECONOMIA</div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="text-center mt-12">
-            <p className="text-sm text-muted-foreground" data-testid="text-brands-count">
-              + mais de 5.000 empresas em todo o Brasil
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Main Benefits Section */}
       <section className="section-spacing bg-muted/30" data-testid="section-benefits">
