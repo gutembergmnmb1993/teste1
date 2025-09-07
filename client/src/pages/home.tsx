@@ -38,7 +38,7 @@ import {
 } from "lucide-react";
 import mockupImage from "@assets/sistema-navi-vendas.jpg";
 import originalMockup from "@assets/mockup-original.png";
-import videoDemo from "@assets/Cópia de #015 - PDV+ (Caixa) (2)_1757272175851.mp4";
+import videoDemo from "@assets/pdv-demo-video.mp4";
 
 const demonstracaoSchema = z.object({
   nome: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
