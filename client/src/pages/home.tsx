@@ -41,7 +41,7 @@ import originalMockup from "@assets/mockup-original.png";
 
 const demonstracaoSchema = z.object({
   nome: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
-  telefone: z.string().min(10, "Telefone deve ter pelo menos 10 dígitos"),
+  telefone: z.string().min(14, "Telefone deve ter o formato (88) 88888-8888"),
   tipoNegocio: z.string().min(1, "Selecione o tipo de negócio")
 });
 
@@ -73,6 +73,23 @@ export default function Home() {
     setDemonstracaoModalOpen(true);
   };
   
+  const formatPhoneNumber = (value: string) => {
+    // Remove todos os caracteres não numéricos
+    const numbers = value.replace(/\D/g, '');
+    
+    // Limita a 11 dígitos
+    const limited = numbers.substring(0, 11);
+    
+    // Aplica a formatação (88) 88888-8888
+    if (limited.length <= 2) {
+      return limited;
+    } else if (limited.length <= 7) {
+      return `(${limited.substring(0, 2)}) ${limited.substring(2)}`;
+    } else {
+      return `(${limited.substring(0, 2)}) ${limited.substring(2, 7)}-${limited.substring(7)}`;
+    }
+  };
+
   const onSubmitDemonstracao = async (data: DemonstracaoFormData) => {
     try {
       const response = await fetch('https://automacoes-n8n.rjjaih.easypanel.host/webhook/PDV', {
@@ -882,10 +899,14 @@ export default function Home() {
                     <FormLabel>Telefone *</FormLabel>
                     <FormControl>
                       <Input 
-                        placeholder="(00) 00000-0000" 
+                        placeholder="(88) 88888-8888" 
                         {...field} 
                         className="text-black"
                         data-testid="input-telefone"
+                        onChange={(e) => {
+                          const formatted = formatPhoneNumber(e.target.value);
+                          field.onChange(formatted);
+                        }}
                       />
                     </FormControl>
                     <FormMessage />
