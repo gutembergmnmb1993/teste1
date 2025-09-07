@@ -673,6 +673,103 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      
+      {/* Modal de Demonstração */}
+      <Dialog open={demonstracaoModalOpen} onOpenChange={setDemonstracaoModalOpen}>
+        <DialogContent className="sm:max-w-md" data-testid="modal-demonstracao">
+          <DialogHeader>
+            <DialogTitle className="text-center">Solicitar Demonstração Grátis</DialogTitle>
+          </DialogHeader>
+          
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmitDemonstracao)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="nome"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Nome *</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="Seu nome completo" 
+                        {...field} 
+                        data-testid="input-nome"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="telefone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Telefone *</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="(00) 00000-0000" 
+                        {...field} 
+                        data-testid="input-telefone"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="tipoNegocio"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tipo de Negócio *</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger data-testid="select-tipo-negocio">
+                          <SelectValue placeholder="Selecione seu tipo de negócio" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="varejo">Varejo/Loja</SelectItem>
+                        <SelectItem value="restaurante">Restaurante</SelectItem>
+                        <SelectItem value="bar">Bar/Lanchonete</SelectItem>
+                        <SelectItem value="padaria">Padaria</SelectItem>
+                        <SelectItem value="farmacia">Farmácia</SelectItem>
+                        <SelectItem value="supermercado">Supermercado</SelectItem>
+                        <SelectItem value="servicos">Serviços</SelectItem>
+                        <SelectItem value="outros">Outros</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <div className="flex gap-3 pt-4">
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  className="flex-1"
+                  onClick={() => setDemonstracaoModalOpen(false)}
+                  data-testid="button-cancelar"
+                >
+                  Cancelar
+                </Button>
+                <Button 
+                  type="submit" 
+                  className="flex-1"
+                  disabled={form.formState.isSubmitting}
+                  data-testid="button-enviar-demonstracao"
+                >
+                  {form.formState.isSubmitting ? "Enviando..." : "Solicitar Demonstração"}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
