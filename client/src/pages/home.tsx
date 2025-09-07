@@ -32,6 +32,9 @@ import {
   Eye,
   Rocket,
   Menu,
+  Shield,
+  Monitor,
+  Laptop,
 } from "lucide-react";
 import mockupImage from "@assets/sistema-navi-vendas.jpg";
 import originalMockup from "@assets/mockup-original.png";
@@ -430,6 +433,46 @@ export default function Home() {
               </div>
               <h3 className="text-lg font-bold mb-3">Suporte especializado</h3>
               <p className="text-muted-foreground">Atendimento dedicado quando precisar</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Additional Services Section */}
+      <section className="section-spacing" data-testid="section-outros-servicos">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-outros-servicos">
+              Outros Produtos e Serviços
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-outros-servicos-subtitle">
+              Além do sistema PDV, oferecemos soluções completas para o seu negócio
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-certificado-digital">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Shield className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Certificado Digital</h3>
+              <p className="text-muted-foreground">Certificados digitais A1 e A3 para emissão de notas fiscais e autenticação digital segura</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-equipamentos-informatica">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Monitor className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Equipamentos de TI</h3>
+              <p className="text-muted-foreground">Computadores, impressoras, monitores e todos os equipamentos necessários para seu negócio</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-hardware-pdv">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Laptop className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Hardware para PDV</h3>
+              <p className="text-muted-foreground">Equipamentos especializados para ponto de venda: tablets, impressoras térmicas e gavetas</p>
             </Card>
           </div>
         </div>
