@@ -555,7 +555,7 @@ export default function Home() {
             Comece hoje mesmo e veja como é fácil controlar seu negócio
           </h2>
           <p className="text-xl opacity-90 mb-8" data-testid="text-cta-subtitle">
-            Demonstração grátis por 30 dias, sem compromisso. Configure em minutos e comece a vender agora mesmo.
+            Demonstração grátis e sem compromisso. Veja como o sistema funciona na sua empresa em minutos.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -582,9 +582,9 @@ export default function Home() {
           </div>
           
           <div className="flex flex-wrap gap-6 justify-center text-sm opacity-80" data-testid="section-garantias">
-            <div className="flex items-center" data-testid="garantia-30-dias">
+            <div className="flex items-center" data-testid="garantia-demonstracao">
               <Check className="mr-2 h-4 w-4" />
-              <span>30 dias grátis</span>
+              <span>Demonstração grátis</span>
             </div>
             <div className="flex items-center" data-testid="garantia-sem-compromisso">
               <Check className="mr-2 h-4 w-4" />
