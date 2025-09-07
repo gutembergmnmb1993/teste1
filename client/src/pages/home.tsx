@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useToast } from "@/hooks/use-toast";
 import {
   DollarSign,
   WifiOff,
@@ -28,8 +36,27 @@ import {
 import mockupImage from "@assets/sistema-navi-vendas.jpg";
 import originalMockup from "@assets/mockup-original.png";
 
+const demonstracaoSchema = z.object({
+  nome: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
+  telefone: z.string().min(10, "Telefone deve ter pelo menos 10 dígitos"),
+  tipoNegocio: z.string().min(1, "Selecione o tipo de negócio")
+});
+
+type DemonstracaoFormData = z.infer<typeof demonstracaoSchema>;
+
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [demonstracaoModalOpen, setDemonstracaoModalOpen] = useState(false);
+  const { toast } = useToast();
+  
+  const form = useForm<DemonstracaoFormData>({
+    resolver: zodResolver(demonstracaoSchema),
+    defaultValues: {
+      nome: "",
+      telefone: "",
+      tipoNegocio: ""
+    }
+  });
 
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
@@ -40,7 +67,36 @@ export default function Home() {
 
   const handleCTAClick = (ctaType: string) => {
     console.log(`CTA clicked: ${ctaType}`);
-    // Here you would implement lead capture, analytics tracking, etc.
+    setDemonstracaoModalOpen(true);
+  };
+  
+  const onSubmitDemonstracao = async (data: DemonstracaoFormData) => {
+    try {
+      const response = await fetch('https://automacoes-n8n.rjjaih.easypanel.host/webhook/PDV', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+      });
+      
+      if (response.ok) {
+        toast({
+          title: "Solicitação enviada!",
+          description: "Entraremos em contato em breve para agendar sua demonstração.",
+        });
+        setDemonstracaoModalOpen(false);
+        form.reset();
+      } else {
+        throw new Error('Erro na resposta do servidor');
+      }
+    } catch (error) {
+      toast({
+        title: "Erro ao enviar solicitação",
+        description: "Tente novamente ou entre em contato pelo telefone.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
