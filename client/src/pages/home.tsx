@@ -315,11 +315,11 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="cta-button text-lg px-8 py-4"
+                className="cta-button text-sm sm:text-lg px-4 sm:px-8 py-3 sm:py-4"
                 onClick={() => handleCTAClick('demo-demonstracao')}
                 data-testid="button-demonstracao"
               >
-                <Eye className="mr-2 h-5 w-5" />
+                <Eye className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                 Peça uma demonstração gratuita
               </Button>
             </div>
