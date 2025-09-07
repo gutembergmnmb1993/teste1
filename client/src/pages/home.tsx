@@ -563,7 +563,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-depoimentos">
-              Mais de 5.000 empresas já confiam no GT SYSTEM
+              Mais de 500 empresas já confiam no GT SYSTEM
             </h2>
             <p className="text-xl text-muted-foreground" data-testid="text-depoimentos-subtitle">
               Veja o que nossos clientes têm a dizer sobre o GT SYSTEM PDV
