@@ -25,7 +25,7 @@ import {
   Rocket,
   Menu,
 } from "lucide-react";
-import mockupImage from "@assets/Captura de tela 2025-09-07 150158_1757268135846.png";
+import mockupImage from "@assets/sistema-navi-vendas.jpg";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
