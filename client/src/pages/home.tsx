@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import mockupImage from "@assets/sistema-navi-vendas.jpg";
 import originalMockup from "@assets/mockup-original.png";
+import videoDemo from "@assets/Cópia de #015 - PDV+ (Caixa) (2)_1757272175851.mp4";
 
 const demonstracaoSchema = z.object({
   nome: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
@@ -358,6 +359,68 @@ export default function Home() {
               <h3 className="font-bold mb-2">Prestação de Serviços</h3>
               <p className="text-sm text-muted-foreground">Controle de orçamentos e agendamentos</p>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Video Demo Section */}
+      <section className="section-spacing bg-muted/30" data-testid="section-video-demo">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-video-demo">
+              Veja Como é Fácil de Usar
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-video-demo-subtitle">
+              Demonstração prática da facilidade de usar o GT SYSTEM PDV tanto no computador quanto no celular
+            </p>
+          </div>
+          
+          <div className="max-w-4xl mx-auto">
+            <Card className="overflow-hidden shadow-2xl border border-border">
+              <div className="bg-muted p-4 border-b border-border">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                  </div>
+                  <div className="text-sm text-muted-foreground font-medium">
+                    GT SYSTEM PDV - Demonstração
+                  </div>
+                </div>
+              </div>
+              <div className="relative">
+                <video 
+                  className="w-full h-auto"
+                  controls
+                  preload="metadata"
+                  poster=""
+                  data-testid="video-demonstracao"
+                >
+                  <source src={videoDemo} type="video/mp4" />
+                  Seu navegador não suporta reprodução de vídeo.
+                </video>
+                
+                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 text-sm font-medium">
+                  ▶️ Use no computador e celular
+                </div>
+              </div>
+            </Card>
+            
+            <div className="text-center mt-8">
+              <p className="text-muted-foreground mb-6">
+                Interface intuitiva que funciona perfeitamente em qualquer dispositivo
+              </p>
+              <Button 
+                size="lg" 
+                className="cta-button text-lg px-8 py-4"
+                onClick={() => handleCTAClick('video-teste-gratis')}
+                data-testid="button-teste-gratis-video"
+              >
+                <Play className="mr-2 h-5 w-5" />
+                Quero testar grátis agora
+              </Button>
+            </div>
           </div>
         </div>
       </section>
