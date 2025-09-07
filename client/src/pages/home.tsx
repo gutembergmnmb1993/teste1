@@ -82,7 +82,7 @@ export default function Home() {
                 className="cta-button"
                 data-testid="button-teste-gratis-header"
               >
-                Teste Grátis
+                Demonstração Grátis
               </Button>
             </div>
             
@@ -122,7 +122,7 @@ export default function Home() {
                   data-testid="button-teste-gratis-hero"
                 >
                   <Play className="mr-2 h-5 w-5" />
-                  Teste Grátis Agora
+                  Demonstração Grátis Agora
                 </Button>
                 <Button 
                   variant="outline" 
@@ -499,7 +499,7 @@ export default function Home() {
             Comece hoje mesmo e veja como é fácil controlar seu negócio
           </h2>
           <p className="text-xl opacity-90 mb-8" data-testid="text-cta-subtitle">
-            Teste grátis por 30 dias, sem compromisso. Configure em minutos e comece a vender agora mesmo.
+            Demonstração grátis por 30 dias, sem compromisso. Configure em minutos e comece a vender agora mesmo.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -511,7 +511,7 @@ export default function Home() {
               data-testid="button-teste-gratis-final"
             >
               <Rocket className="mr-2 h-5 w-5" />
-              Quero testar grátis agora
+              Quero demonstração grátis agora
             </Button>
             <Button 
               variant="outline" 
@@ -607,7 +607,7 @@ export default function Home() {
             <div className="flex items-center space-x-6 mt-4 md:mt-0" data-testid="footer-contact">
               <span className="flex items-center" data-testid="text-telefone">
                 <Phone className="mr-2 h-4 w-4" />
-                (11) 9999-9999
+                (88) 99349-8100
               </span>
               <span className="flex items-center" data-testid="text-email">
                 <Mail className="mr-2 h-4 w-4" />
