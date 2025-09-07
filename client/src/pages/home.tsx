@@ -240,45 +240,45 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-60">
-            <div className="flex justify-center" data-testid="brand-farmacia-popular">
+            <div className="flex justify-center" data-testid="brand-farmacia-benvinda">
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600 mb-1">FARMÁCIA</div>
-                <div className="text-sm text-muted-foreground">POPULAR</div>
+                <div className="text-sm text-muted-foreground">BEM VINDA</div>
               </div>
             </div>
             
-            <div className="flex justify-center" data-testid="brand-restaurante-sabor">
+            <div className="flex justify-center" data-testid="brand-restaurante-dona-maria">
               <div className="text-center">
-                <div className="text-2xl font-bold text-red-600 mb-1">SABOR</div>
+                <div className="text-2xl font-bold text-red-600 mb-1">DONA MARIA</div>
                 <div className="text-sm text-muted-foreground">RESTAURANTE</div>
               </div>
             </div>
             
-            <div className="flex justify-center" data-testid="brand-loja-modas">
+            <div className="flex justify-center" data-testid="brand-loja-elegancia">
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600 mb-1">MODAS</div>
-                <div className="text-sm text-muted-foreground">& ESTILO</div>
+                <div className="text-2xl font-bold text-purple-600 mb-1">ELEGÂNCIA</div>
+                <div className="text-sm text-muted-foreground">BOUTIQUE</div>
               </div>
             </div>
             
-            <div className="flex justify-center" data-testid="brand-padaria-dourada">
+            <div className="flex justify-center" data-testid="brand-padaria-sol-nascente">
               <div className="text-center">
                 <div className="text-2xl font-bold text-orange-600 mb-1">PADARIA</div>
-                <div className="text-sm text-muted-foreground">DOURADA</div>
+                <div className="text-sm text-muted-foreground">SOL NASCENTE</div>
               </div>
             </div>
             
-            <div className="flex justify-center" data-testid="brand-bar-encontro">
+            <div className="flex justify-center" data-testid="brand-bar-amigos">
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-1">BAR DO</div>
-                <div className="text-sm text-muted-foreground">ENCONTRO</div>
+                <div className="text-2xl font-bold text-green-600 mb-1">BAR DOS</div>
+                <div className="text-sm text-muted-foreground">AMIGOS</div>
               </div>
             </div>
             
-            <div className="flex justify-center" data-testid="brand-supermercado-família">
+            <div className="flex justify-center" data-testid="brand-supermercado-economia">
               <div className="text-center">
                 <div className="text-2xl font-bold text-indigo-600 mb-1">SUPER</div>
-                <div className="text-sm text-muted-foreground">FAMÍLIA</div>
+                <div className="text-sm text-muted-foreground">ECONOMIA</div>
               </div>
             </div>
           </div>
