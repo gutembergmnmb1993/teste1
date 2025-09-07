@@ -922,7 +922,7 @@ export default function Home() {
                     <FormLabel>Tipo de Negócio *</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger data-testid="select-tipo-negocio">
+                        <SelectTrigger className="text-black" data-testid="select-tipo-negocio">
                           <SelectValue placeholder="Selecione seu tipo de negócio" />
                         </SelectTrigger>
                       </FormControl>
