@@ -848,7 +848,7 @@ export default function Home() {
       
       {/* Modal de Demonstração */}
       <Dialog open={demonstracaoModalOpen} onOpenChange={setDemonstracaoModalOpen}>
-        <DialogContent className="sm:max-w-md" data-testid="modal-demonstracao">
+        <DialogContent className="sm:max-w-md bg-slate-800 dark:bg-slate-900 text-white border-slate-700" data-testid="modal-demonstracao">
           <DialogHeader>
             <DialogTitle className="text-center">Solicitar Demonstração Grátis</DialogTitle>
           </DialogHeader>
