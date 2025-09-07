@@ -923,7 +923,7 @@ export default function Home() {
                 <Button 
                   type="button" 
                   variant="outline" 
-                  className="flex-1"
+                  className="flex-1 bg-slate-700 border-slate-600 text-white hover:bg-slate-600"
                   onClick={() => setDemonstracaoModalOpen(false)}
                   data-testid="button-cancelar"
                 >
