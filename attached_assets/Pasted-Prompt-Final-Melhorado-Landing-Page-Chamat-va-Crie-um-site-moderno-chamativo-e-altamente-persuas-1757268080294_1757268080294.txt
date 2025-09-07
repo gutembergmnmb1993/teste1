@@ -1,0 +1,97 @@
+Prompt Final Melhorado (Landing Page Chamatíva)
+
+Crie um site moderno, chamativo e altamente persuasivo para divulgar o sistema GT SYSTEM PDV.
+O objetivo do site é convencer o cliente a comprar/assinar o sistema, destacando praticidade, tecnologia e benefícios claros.
+O tema visual deve ser verde claro (#32CD32 ou similar), com design limpo, responsivo e moderno.
+
+Estrutura do site
+
+Seção 1 – Hero (destaque inicial)
+
+Fundo em verde claro com degradê suave.
+
+Headline impactante: “Aumente suas vendas e simplifique sua gestão com o GT SYSTEM PDV”.
+
+Subtítulo: “O sistema ideal para MEIs, micro e pequenas empresas do varejo, bares e restaurantes”.
+
+Botões grandes e chamativos:
+
+Teste grátis agora
+
+Baixar no Windows / Google Play / App Store
+
+Imagem ilustrativa: mockup de computador, celular e maquininha rodando o GT SYSTEM PDV.
+
+Seção 2 – Principais Vantagens (3 a 4 blocos em destaque com ícones)
+
+✅ Emissão rápida de NFC-e: venda sem burocracia.
+
+✅ Funciona mesmo sem internet: vendas offline.
+
+✅ Controle total de estoque e caixa.
+
+✅ Multiplataforma: computador, tablet, celular e maquininhas.
+
+Seção 3 – Demonstração do sistema
+
+Imagem/print do sistema em funcionamento.
+
+Texto: “Simples, rápido e fácil de usar. Tudo que você precisa em um só sistema”.
+
+CTA: “Peça uma demonstração gratuita”.
+
+Seção 4 – Funcionalidades detalhadas (cards com ícones e título curto)
+
+Emissão de NFC-e e NF-e integrada.
+
+Delivery com integração ao iFood.
+
+Relatórios de vendas e lucratividade.
+
+Controle de mesas e comandas.
+
+Catálogo Online e Menu Digital via QR Code.
+
+Cadastro de produtos automático via código de barras.
+
+Armazenamento em nuvem (seus dados sempre seguros).
+
+Seção 5 – Prova social (Depoimentos e Cases de Sucesso)
+
+Depoimentos reais ou fictícios de clientes satisfeitos.
+
+Fotos ilustrativas de pequenos comércios.
+
+Texto persuasivo: “Mais de [X] empresas já confiam no GT SYSTEM PDV para gerir seus negócios”.
+
+Seção 6 – Plano de Ação (Oferta/Preço se for o caso)
+
+Destaque visual em verde claro.
+
+Texto: “Comece hoje mesmo e veja como é fácil controlar seu negócio”.
+
+Botão: “Quero testar grátis agora”.
+
+Seção 7 – Rodapé
+
+Links úteis: Sobre, Contato, Política de Privacidade.
+
+Ícones de redes sociais.
+
+Informações de suporte.
+
+Requisitos técnicos do site
+
+Frontend: React + Tailwind CSS.
+
+Design focado em conversão (estilo landing page de vendas).
+
+Estrutura em seções com muito espaço em branco e CTA claros.
+
+Paleta de cores: verde claro (#32CD32), branco e cinza suave.
+
+Tipografia moderna e legível.
+
+Totalmente responsivo (desktop, tablet, mobile).
+
+SEO otimizado para “sistema PDV, controle de vendas, emissão NFC-e”.
