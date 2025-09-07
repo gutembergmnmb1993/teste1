@@ -1,0 +1,621 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+  DollarSign,
+  WifiOff,
+  Boxes,
+  Smartphone,
+  Receipt,
+  Bike,
+  TrendingUp,
+  Utensils,
+  QrCode,
+  Barcode,
+  Cloud,
+  RefreshCw,
+  Headphones,
+  Check,
+  Star,
+  Phone,
+  Mail,
+  Play,
+  Calendar,
+  Eye,
+  Rocket,
+  Menu,
+} from "lucide-react";
+import mockupImage from "@assets/Captura de tela 2025-09-07 150158_1757268135846.png";
+
+export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleCTAClick = (ctaType: string) => {
+    console.log(`CTA clicked: ${ctaType}`);
+    // Here you would implement lead capture, analytics tracking, etc.
+  };
+
+  return (
+    <div className="bg-background text-foreground antialiased">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <div className="flex-shrink-0">
+                <span className="text-2xl font-bold text-primary" data-testid="logo">GT SYSTEM</span>
+              </div>
+            </div>
+            
+            <div className="hidden md:flex items-center space-x-8">
+              <button 
+                onClick={() => scrollToSection('funcionalidades')} 
+                className="text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-funcionalidades"
+              >
+                Funcionalidades
+              </button>
+              <button 
+                onClick={() => scrollToSection('depoimentos')} 
+                className="text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-depoimentos"
+              >
+                Depoimentos
+              </button>
+              <button 
+                onClick={() => scrollToSection('contato')} 
+                className="text-muted-foreground hover:text-primary transition-colors"
+                data-testid="link-contato"
+              >
+                Contato
+              </button>
+              <Button 
+                onClick={() => handleCTAClick('header-teste-gratis')} 
+                className="cta-button"
+                data-testid="button-teste-gratis-header"
+              >
+                Teste Grátis
+              </Button>
+            </div>
+            
+            <div className="md:hidden">
+              <button 
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+                className="text-muted-foreground"
+                data-testid="button-mobile-menu"
+              >
+                <Menu className="h-6 w-6" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-20 pb-16 hero-gradient" data-testid="section-hero">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-center lg:text-left">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="heading-main">
+                Aumente suas vendas e simplifique sua gestão com o{" "}
+                <span className="text-primary">GT SYSTEM PDV</span>
+              </h1>
+              
+              <p className="text-xl text-muted-foreground mb-8 leading-relaxed" data-testid="text-subtitle">
+                O sistema ideal para MEIs, micro e pequenas empresas do varejo, bares e restaurantes. 
+                Controle total do seu negócio em uma plataforma moderna e fácil de usar.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+                <Button 
+                  size="lg" 
+                  className="cta-button text-lg px-8 py-4" 
+                  onClick={() => handleCTAClick('hero-teste-gratis')}
+                  data-testid="button-teste-gratis-hero"
+                >
+                  <Play className="mr-2 h-5 w-5" />
+                  Teste Grátis Agora
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="text-lg px-8 py-4" 
+                  onClick={() => handleCTAClick('hero-agendar-demo')}
+                  data-testid="button-agendar-demo"
+                >
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Agendar Demo
+                </Button>
+              </div>
+              
+              <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
+                <div className="flex items-center bg-background rounded-lg px-4 py-2 shadow-sm" data-testid="platform-windows">
+                  <i className="fab fa-windows text-primary mr-2"></i>
+                  <span className="text-sm font-medium">Windows</span>
+                </div>
+                <div className="flex items-center bg-background rounded-lg px-4 py-2 shadow-sm" data-testid="platform-android">
+                  <i className="fab fa-google-play text-primary mr-2"></i>
+                  <span className="text-sm font-medium">Android</span>
+                </div>
+                <div className="flex items-center bg-background rounded-lg px-4 py-2 shadow-sm" data-testid="platform-ios">
+                  <i className="fab fa-apple text-primary mr-2"></i>
+                  <span className="text-sm font-medium">iOS</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="relative">
+              <img 
+                src={mockupImage} 
+                alt="GT SYSTEM PDV rodando em computador, tablet, celular e maquininhas" 
+                className="w-full h-auto rounded-2xl shadow-2xl"
+                data-testid="img-hero-mockup"
+              />
+              
+              <div className="absolute -top-4 -right-4 bg-primary text-primary-foreground rounded-full p-3 shadow-lg">
+                <Check className="h-6 w-6" />
+              </div>
+              <div className="absolute -bottom-4 -left-4 bg-background rounded-lg p-4 shadow-lg border border-border">
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 bg-primary rounded-full"></div>
+                  <span className="text-sm font-medium">Online</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Benefits Section */}
+      <section className="section-spacing bg-muted/30" data-testid="section-benefits">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-benefits">
+              Por que escolher o GT SYSTEM PDV?
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-benefits-subtitle">
+              Descubra as principais vantagens que fazem do GT SYSTEM a escolha ideal para o seu negócio
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="p-8 text-center shadow-lg feature-card border border-border" data-testid="card-benefit-nfce">
+              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <DollarSign className="text-primary h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">Emissão rápida de NFC-e</h3>
+              <p className="text-muted-foreground">Venda sem burocracia com emissão automática de notas fiscais</p>
+            </Card>
+            
+            <Card className="p-8 text-center shadow-lg feature-card border border-border" data-testid="card-benefit-offline">
+              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <WifiOff className="text-primary h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">Funciona sem internet</h3>
+              <p className="text-muted-foreground">Continue vendendo mesmo offline, dados sincronizam automaticamente</p>
+            </Card>
+            
+            <Card className="p-8 text-center shadow-lg feature-card border border-border" data-testid="card-benefit-controle">
+              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Boxes className="text-primary h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">Controle total</h3>
+              <p className="text-muted-foreground">Gerencie estoque, caixa e vendas em tempo real</p>
+            </Card>
+            
+            <Card className="p-8 text-center shadow-lg feature-card border border-border" data-testid="card-benefit-multiplataforma">
+              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Smartphone className="text-primary h-8 w-8" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">Multiplataforma</h3>
+              <p className="text-muted-foreground">Use em computador, tablet, celular e maquininhas</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* System Demo Section */}
+      <section className="section-spacing" data-testid="section-demo">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-6" data-testid="heading-demo">
+                Simples, rápido e fácil de usar
+              </h2>
+              <p className="text-xl text-muted-foreground mb-8 leading-relaxed" data-testid="text-demo-description">
+                Tudo que você precisa em um só sistema. Interface intuitiva que qualquer pessoa consegue usar, 
+                sem complicações ou treinamentos longos.
+              </p>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center space-x-3" data-testid="feature-interface">
+                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                    <Check className="text-primary-foreground h-4 w-4" />
+                  </div>
+                  <span className="text-lg">Interface amigável e intuitiva</span>
+                </div>
+                <div className="flex items-center space-x-3" data-testid="feature-configuracao">
+                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                    <Check className="text-primary-foreground h-4 w-4" />
+                  </div>
+                  <span className="text-lg">Configuração rápida em minutos</span>
+                </div>
+                <div className="flex items-center space-x-3" data-testid="feature-suporte">
+                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                    <Check className="text-primary-foreground h-4 w-4" />
+                  </div>
+                  <span className="text-lg">Suporte técnico especializado</span>
+                </div>
+              </div>
+              
+              <Button 
+                size="lg" 
+                className="cta-button text-lg px-8 py-4"
+                onClick={() => handleCTAClick('demo-demonstracao')}
+                data-testid="button-demonstracao"
+              >
+                <Eye className="mr-2 h-5 w-5" />
+                Peça uma demonstração gratuita
+              </Button>
+            </div>
+            
+            <div className="relative">
+              <Card className="shadow-2xl border border-border overflow-hidden">
+                <div className="bg-muted p-4 border-b border-border">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <img 
+                    src={mockupImage} 
+                    alt="Interface do GT SYSTEM PDV em funcionamento" 
+                    className="w-full h-auto rounded-lg"
+                    data-testid="img-sistema-interface"
+                  />
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed Features Section */}
+      <section id="funcionalidades" className="section-spacing bg-muted/30" data-testid="section-funcionalidades">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-funcionalidades">
+              Funcionalidades Completas
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-funcionalidades-subtitle">
+              Todas as ferramentas que você precisa para gerir seu negócio de forma profissional
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-nfe">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Receipt className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Emissão de NFC-e e NF-e</h3>
+              <p className="text-muted-foreground">Emissão automática e integrada de notas fiscais</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-delivery">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Bike className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Delivery integrado</h3>
+              <p className="text-muted-foreground">Integração completa com iFood e outros apps</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-relatorios">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <TrendingUp className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Relatórios detalhados</h3>
+              <p className="text-muted-foreground">Acompanhe vendas e lucratividade em tempo real</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-mesas">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Utensils className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Controle de mesas</h3>
+              <p className="text-muted-foreground">Gerencie mesas e comandas facilmente</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-qrcode">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <QrCode className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Menu Digital QR</h3>
+              <p className="text-muted-foreground">Catálogo online e menu via QR Code</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-barcode">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Barcode className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Código de barras</h3>
+              <p className="text-muted-foreground">Cadastro automático via código de barras</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-nuvem">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Cloud className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Nuvem segura</h3>
+              <p className="text-muted-foreground">Seus dados sempre seguros e protegidos</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-sincronizacao">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <RefreshCw className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Sincronização automática</h3>
+              <p className="text-muted-foreground">Dados sincronizados em todos os dispositivos</p>
+            </Card>
+            
+            <Card className="p-6 shadow-lg feature-card border border-border" data-testid="card-feature-suporte-especializado">
+              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <Headphones className="text-primary h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-3">Suporte especializado</h3>
+              <p className="text-muted-foreground">Atendimento dedicado quando precisar</p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof Section */}
+      <section id="depoimentos" className="section-spacing" data-testid="section-depoimentos">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4" data-testid="heading-depoimentos">
+              Mais de 5.000 empresas já confiam no GT SYSTEM
+            </h2>
+            <p className="text-xl text-muted-foreground" data-testid="text-depoimentos-subtitle">
+              Veja o que nossos clientes têm a dizer sobre o GT SYSTEM PDV
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="p-8 shadow-lg border border-border" data-testid="testimonial-carlos">
+              <div className="flex items-center mb-6">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                  alt="Carlos Silva - Cliente satisfeito" 
+                  className="w-12 h-12 rounded-full mr-4 object-cover"
+                  data-testid="img-testimonial-carlos"
+                />
+                <div>
+                  <h4 className="font-bold">Carlos Silva</h4>
+                  <p className="text-muted-foreground text-sm">Dono de Restaurante</p>
+                </div>
+              </div>
+              <p className="text-muted-foreground italic mb-4">
+                "O GT SYSTEM revolucionou meu restaurante. Agora consigo controlar tudo de forma simples e rápida. 
+                As vendas aumentaram 30% desde que comecei a usar!"
+              </p>
+              <div className="flex text-yellow-400">
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+              </div>
+            </Card>
+            
+            <Card className="p-8 shadow-lg border border-border" data-testid="testimonial-maria">
+              <div className="flex items-center mb-6">
+                <img 
+                  src="https://images.unsplash.com/photo-1494790108755-2616b612b2c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                  alt="Maria Santos - Cliente satisfeita" 
+                  className="w-12 h-12 rounded-full mr-4 object-cover"
+                  data-testid="img-testimonial-maria"
+                />
+                <div>
+                  <h4 className="font-bold">Maria Santos</h4>
+                  <p className="text-muted-foreground text-sm">Loja de Roupas</p>
+                </div>
+              </div>
+              <p className="text-muted-foreground italic mb-4">
+                "Sistema muito fácil de usar! Minha equipe aprendeu rapidinho. 
+                O controle de estoque ficou perfeito e não perco mais vendas."
+              </p>
+              <div className="flex text-yellow-400">
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+              </div>
+            </Card>
+            
+            <Card className="p-8 shadow-lg border border-border" data-testid="testimonial-joao">
+              <div className="flex items-center mb-6">
+                <img 
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" 
+                  alt="João Oliveira - Cliente satisfeito" 
+                  className="w-12 h-12 rounded-full mr-4 object-cover"
+                  data-testid="img-testimonial-joao"
+                />
+                <div>
+                  <h4 className="font-bold">João Oliveira</h4>
+                  <p className="text-muted-foreground text-sm">Bar e Lanchonete</p>
+                </div>
+              </div>
+              <p className="text-muted-foreground italic mb-4">
+                "Melhor investimento que fiz! Funciona offline, emite nota automática e o suporte é excelente. 
+                Recomendo para todos os comerciantes."
+              </p>
+              <div className="flex text-yellow-400">
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+                <Star className="h-4 w-4 fill-current" />
+              </div>
+            </Card>
+          </div>
+          
+          {/* Stats */}
+          <div className="grid md:grid-cols-4 gap-8 mt-16 text-center" data-testid="section-stats">
+            <div data-testid="stat-empresas">
+              <div className="text-3xl font-bold text-primary mb-2">5.000+</div>
+              <div className="text-muted-foreground">Empresas ativas</div>
+            </div>
+            <div data-testid="stat-uptime">
+              <div className="text-3xl font-bold text-primary mb-2">99.9%</div>
+              <div className="text-muted-foreground">Uptime garantido</div>
+            </div>
+            <div data-testid="stat-suporte">
+              <div className="text-3xl font-bold text-primary mb-2">24/7</div>
+              <div className="text-muted-foreground">Suporte disponível</div>
+            </div>
+            <div data-testid="stat-avaliacao">
+              <div className="text-3xl font-bold text-primary mb-2">4.9/5</div>
+              <div className="text-muted-foreground">Avaliação média</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Action Section */}
+      <section className="section-spacing bg-primary text-primary-foreground" data-testid="section-cta">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-6" data-testid="heading-cta">
+            Comece hoje mesmo e veja como é fácil controlar seu negócio
+          </h2>
+          <p className="text-xl opacity-90 mb-8" data-testid="text-cta-subtitle">
+            Teste grátis por 30 dias, sem compromisso. Configure em minutos e comece a vender agora mesmo.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button 
+              variant="secondary" 
+              size="lg" 
+              className="text-lg px-8 py-4"
+              onClick={() => handleCTAClick('final-teste-gratis')}
+              data-testid="button-teste-gratis-final"
+            >
+              <Rocket className="mr-2 h-5 w-5" />
+              Quero testar grátis agora
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 text-lg px-8 py-4"
+              onClick={() => handleCTAClick('final-falar-consultor')}
+              data-testid="button-falar-consultor"
+            >
+              <Phone className="mr-2 h-5 w-5" />
+              Falar com consultor
+            </Button>
+          </div>
+          
+          <div className="flex flex-wrap gap-6 justify-center text-sm opacity-80" data-testid="section-garantias">
+            <div className="flex items-center" data-testid="garantia-30-dias">
+              <Check className="mr-2 h-4 w-4" />
+              <span>30 dias grátis</span>
+            </div>
+            <div className="flex items-center" data-testid="garantia-sem-compromisso">
+              <Check className="mr-2 h-4 w-4" />
+              <span>Sem compromisso</span>
+            </div>
+            <div className="flex items-center" data-testid="garantia-suporte">
+              <Check className="mr-2 h-4 w-4" />
+              <span>Suporte incluído</span>
+            </div>
+            <div className="flex items-center" data-testid="garantia-configuracao">
+              <Check className="mr-2 h-4 w-4" />
+              <span>Configuração gratuita</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="contato" className="bg-muted text-muted-foreground py-16" data-testid="section-footer">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div data-testid="footer-brand">
+              <div className="text-2xl font-bold text-foreground mb-4">GT SYSTEM</div>
+              <p className="mb-4">
+                O sistema de vendas mais completo para pequenas e médias empresas.
+              </p>
+              <div className="flex space-x-4">
+                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-facebook">
+                  <i className="fab fa-facebook text-xl"></i>
+                </a>
+                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-instagram">
+                  <i className="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-linkedin">
+                  <i className="fab fa-linkedin text-xl"></i>
+                </a>
+                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" data-testid="link-youtube">
+                  <i className="fab fa-youtube text-xl"></i>
+                </a>
+              </div>
+            </div>
+            
+            <div data-testid="footer-produto">
+              <h3 className="text-foreground font-semibold mb-4">Produto</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-funcionalidades-footer">Funcionalidades</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-precos">Preços</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-demonstracao-footer">Demonstração</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-downloads">Downloads</a></li>
+              </ul>
+            </div>
+            
+            <div data-testid="footer-suporte">
+              <h3 className="text-foreground font-semibold mb-4">Suporte</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-central-ajuda">Central de Ajuda</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-documentacao">Documentação</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-contato-footer">Contato</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-whatsapp">WhatsApp</a></li>
+              </ul>
+            </div>
+            
+            <div data-testid="footer-empresa">
+              <h3 className="text-foreground font-semibold mb-4">Empresa</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-sobre">Sobre nós</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-blog">Blog</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-carreiras">Carreiras</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-privacidade">Política de Privacidade</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center" data-testid="footer-bottom">
+            <p data-testid="text-copyright">&copy; 2024 GT SYSTEM. Todos os direitos reservados.</p>
+            <div className="flex items-center space-x-6 mt-4 md:mt-0" data-testid="footer-contact">
+              <span className="flex items-center" data-testid="text-telefone">
+                <Phone className="mr-2 h-4 w-4" />
+                (11) 9999-9999
+              </span>
+              <span className="flex items-center" data-testid="text-email">
+                <Mail className="mr-2 h-4 w-4" />
+                contato@gtsystem.com.br
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
