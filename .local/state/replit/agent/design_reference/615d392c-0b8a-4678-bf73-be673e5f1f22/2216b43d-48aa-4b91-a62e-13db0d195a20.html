@@ -1,0 +1,689 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GT SYSTEM PDV - Sistema de Vendas Completo | Teste Grátis</title>
+    <meta name="description" content="Sistema PDV completo para MEIs e pequenas empresas. Controle de vendas, emissão NFC-e, funciona offline. Teste grátis agora!">
+    <meta name="keywords" content="sistema PDV, controle de vendas, emissão NFC-e, sistema para loja, PDV offline">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                }
+            },
+        }
+    };
+    </script>
+    
+    <style>
+        :root {
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 84% 4.9%);
+            --primary: hsl(123 61% 52%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222 47% 11%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215 16% 47%);
+            --accent: hsl(123 61% 52%);
+            --accent-foreground: hsl(0 0% 100%);
+            --border: hsl(214 32% 91%);
+            --ring: hsl(123 61% 52%);
+            --radius: 0.75rem;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: var(--font-sans);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, hsl(123 61% 52% / 0.1) 0%, hsl(123 61% 52% / 0.05) 100%);
+        }
+        
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px hsla(123, 61%, 52%, 0.3);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .section-spacing {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-spacing {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+        }
+    </style>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background text-foreground antialiased">
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [responsive navigation with logo and CTA] -->
+    <nav class="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold text-primary">GT SYSTEM</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#funcionalidades" class="text-muted-foreground hover:text-primary transition-colors">Funcionalidades</a>
+                    <a href="#depoimentos" class="text-muted-foreground hover:text-primary transition-colors">Depoimentos</a>
+                    <a href="#contato" class="text-muted-foreground hover:text-primary transition-colors">Contato</a>
+                    <button class="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-semibold cta-button">
+                        Teste Grátis
+                    </button>
+                </div>
+                
+                <div class="md:hidden">
+                    <button class="text-muted-foreground">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [main headline, CTAs, and hero image] -->
+    <section class="pt-20 pb-16 hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Aumente suas vendas e simplifique sua gestão com o 
+                        <span class="text-primary">GT SYSTEM PDV</span>
+                    </h1>
+                    
+                    <p class="text-xl text-muted-foreground mb-8 leading-relaxed">
+                        O sistema ideal para MEIs, micro e pequenas empresas do varejo, bares e restaurantes. 
+                        Controle total do seu negócio em uma plataforma moderna e fácil de usar.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+                        <button class="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg cta-button">
+                            <i class="fas fa-play-circle mr-2"></i>
+                            Teste Grátis Agora
+                        </button>
+                        <button class="border border-border bg-background text-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-muted transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>
+                            Agendar Demo
+                        </button>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <div class="flex items-center bg-background rounded-lg px-4 py-2 shadow-sm">
+                            <i class="fab fa-windows text-primary mr-2"></i>
+                            <span class="text-sm font-medium">Windows</span>
+                        </div>
+                        <div class="flex items-center bg-background rounded-lg px-4 py-2 shadow-sm">
+                            <i class="fab fa-google-play text-primary mr-2"></i>
+                            <span class="text-sm font-medium">Android</span>
+                        </div>
+                        <div class="flex items-center bg-background rounded-lg px-4 py-2 shadow-sm">
+                            <i class="fab fa-apple text-primary mr-2"></i>
+                            <span class="text-sm font-medium">iOS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Mockup of GT SYSTEM running on multiple devices as shown in screenshot -->
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" 
+                         alt="GT SYSTEM PDV rodando em computador, tablet, celular e maquininhas" 
+                         class="w-full h-auto rounded-2xl shadow-2xl" 
+                         data-mock-image="true"
+                         data-implementation="Use the provided screenshot showing GT SYSTEM on multiple devices"
+                         style="background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5Y2EzYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5Vc2FyIGltYWdlbSBmb3JuZWNpZGE8L3RleHQ+PC9zdmc+') center/cover;" />
+                    
+                    <!-- Floating elements for visual appeal -->
+                    <div class="absolute -top-4 -right-4 bg-primary text-primary-foreground rounded-full p-3 shadow-lg">
+                        <i class="fas fa-check text-xl"></i>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-background rounded-lg p-4 shadow-lg border border-border">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-primary rounded-full"></div>
+                            <span class="text-sm font-medium">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Main Benefits Section -->
+    <!-- @COMPONENT: BenefitsSection [4 key benefits with icons] -->
+    <section class="section-spacing bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+                    Por que escolher o GT SYSTEM PDV?
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Descubra as principais vantagens que fazem do GT SYSTEM a escolha ideal para o seu negócio
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- @MAP: benefits.map(benefit => ( -->
+                <div class="bg-card rounded-2xl p-8 text-center shadow-lg feature-card border border-border">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-file-invoice-dollar text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Emissão rápida de NFC-e</h3>
+                    <p class="text-muted-foreground">Venda sem burocracia com emissão automática de notas fiscais</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-8 text-center shadow-lg feature-card border border-border">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-wifi-off text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Funciona sem internet</h3>
+                    <p class="text-muted-foreground">Continue vendendo mesmo offline, dados sincronizam automaticamente</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-8 text-center shadow-lg feature-card border border-border">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-boxes text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Controle total</h3>
+                    <p class="text-muted-foreground">Gerencie estoque, caixa e vendas em tempo real</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-8 text-center shadow-lg feature-card border border-border">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-mobile-alt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Multiplataforma</h3>
+                    <p class="text-muted-foreground">Use em computador, tablet, celular e maquininhas</p>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BenefitsSection -->
+
+    <!-- System Demo Section -->
+    <!-- @COMPONENT: DemoSection [system screenshot and demo CTA] -->
+    <section class="section-spacing">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                        Simples, rápido e fácil de usar
+                    </h2>
+                    <p class="text-xl text-muted-foreground mb-8 leading-relaxed">
+                        Tudo que você precisa em um só sistema. Interface intuitiva que qualquer pessoa consegue usar, 
+                        sem complicações ou treinamentos longos.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-primary-foreground text-sm"></i>
+                            </div>
+                            <span class="text-lg">Interface amigável e intuitiva</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-primary-foreground text-sm"></i>
+                            </div>
+                            <span class="text-lg">Configuração rápida em minutos</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-primary-foreground text-sm"></i>
+                            </div>
+                            <span class="text-lg">Suporte técnico especializado</span>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg cta-button">
+                        <i class="fas fa-eye mr-2"></i>
+                        Peça uma demonstração gratuita
+                    </button>
+                </div>
+                
+                <div class="relative">
+                    <!-- System interface screenshot -->
+                    <div class="bg-card rounded-2xl shadow-2xl border border-border overflow-hidden">
+                        <div class="bg-muted p-4 border-b border-border">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" 
+                                 alt="Interface do GT SYSTEM PDV em funcionamento" 
+                                 class="w-full h-auto rounded-lg" 
+                                 data-mock-image="true"
+                                 data-implementation="Use screenshot of the system interface"
+                                 style="background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5Y2EzYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbnRlcmZhY2UgZG8gU2lzdGVtYTwvdGV4dD48L3N2Zz4=') center/cover;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: DemoSection -->
+
+    <!-- Detailed Features Section -->
+    <!-- @COMPONENT: FeaturesSection [detailed features with cards and icons] -->
+    <section id="funcionalidades" class="section-spacing bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+                    Funcionalidades Completas
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Todas as ferramentas que você precisa para gerir seu negócio de forma profissional
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- @MAP: features.map(feature => ( -->
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-receipt text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Emissão de NFC-e e NF-e</h3>
+                    <p class="text-muted-foreground">Emissão automática e integrada de notas fiscais</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-motorcycle text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Delivery integrado</h3>
+                    <p class="text-muted-foreground">Integração completa com iFood e outros apps</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Relatórios detalhados</h3>
+                    <p class="text-muted-foreground">Acompanhe vendas e lucratividade em tempo real</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-utensils text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Controle de mesas</h3>
+                    <p class="text-muted-foreground">Gerencie mesas e comandas facilmente</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-qrcode text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Menu Digital QR</h3>
+                    <p class="text-muted-foreground">Catálogo online e menu via QR Code</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-barcode text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Código de barras</h3>
+                    <p class="text-muted-foreground">Cadastro automático via código de barras</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-cloud text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Nuvem segura</h3>
+                    <p class="text-muted-foreground">Seus dados sempre seguros e protegidos</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-sync text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Sincronização automática</h3>
+                    <p class="text-muted-foreground">Dados sincronizados em todos os dispositivos</p>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-6 shadow-lg feature-card border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Suporte especializado</h3>
+                    <p class="text-muted-foreground">Atendimento dedicado quando precisar</p>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturesSection -->
+
+    <!-- Social Proof Section -->
+    <!-- @COMPONENT: TestimonialsSection [customer testimonials and social proof] -->
+    <section id="depoimentos" class="section-spacing">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+                    Mais de 5.000 empresas já confiam no GT SYSTEM
+                </h2>
+                <p class="text-xl text-muted-foreground">
+                    Veja o que nossos clientes têm a dizer sobre o GT SYSTEM PDV
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- @MAP: testimonials.map(testimonial => ( -->
+                <div class="bg-card rounded-2xl p-8 shadow-lg border border-border" data-mock="true">
+                    <div class="flex items-center mb-6">
+                        <!-- Small business owner working in their store -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" 
+                             alt="Cliente satisfeito" 
+                             class="w-12 h-12 rounded-full mr-4 object-cover" />
+                        <div>
+                            <h4 class="font-bold">Carlos Silva</h4>
+                            <p class="text-muted-foreground text-sm">Dono de Restaurante</p>
+                        </div>
+                    </div>
+                    <p class="text-muted-foreground italic mb-4">
+                        "O GT SYSTEM revolucionou meu restaurante. Agora consigo controlar tudo de forma simples e rápida. 
+                        As vendas aumentaram 30% desde que comecei a usar!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-8 shadow-lg border border-border" data-mock="true">
+                    <div class="flex items-center mb-6">
+                        <!-- Female small business owner -->
+                        <img src="https://pixabay.com/get/gb1011ef1f32d225bb41cc30f58680130964b06f2748dfe9d1608639c4ca2c231321ba84de0970aa1004efb75cb7e9eb5237a9754d5e089b90bcb7d3083deea3c_1280.jpg" 
+                             alt="Cliente satisfeita" 
+                             class="w-12 h-12 rounded-full mr-4 object-cover" />
+                        <div>
+                            <h4 class="font-bold">Maria Santos</h4>
+                            <p class="text-muted-foreground text-sm">Loja de Roupas</p>
+                        </div>
+                    </div>
+                    <p class="text-muted-foreground italic mb-4">
+                        "Sistema muito fácil de usar! Minha equipe aprendeu rapidinho. 
+                        O controle de estoque ficou perfeito e não perco mais vendas."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-card rounded-2xl p-8 shadow-lg border border-border" data-mock="true">
+                    <div class="flex items-center mb-6">
+                        <!-- Young entrepreneur -->
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" 
+                             alt="Cliente satisfeito" 
+                             class="w-12 h-12 rounded-full mr-4 object-cover" />
+                        <div>
+                            <h4 class="font-bold">João Oliveira</h4>
+                            <p class="text-muted-foreground text-sm">Bar e Lanchonete</p>
+                        </div>
+                    </div>
+                    <p class="text-muted-foreground italic mb-4">
+                        "Melhor investimento que fiz! Funciona offline, emite nota automática e o suporte é excelente. 
+                        Recomendo para todos os comerciantes."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid md:grid-cols-4 gap-8 mt-16 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-primary mb-2">5.000+</div>
+                    <div class="text-muted-foreground">Empresas ativas</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-primary mb-2">99.9%</div>
+                    <div class="text-muted-foreground">Uptime garantido</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-primary mb-2">24/7</div>
+                    <div class="text-muted-foreground">Suporte disponível</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-primary mb-2">4.9/5</div>
+                    <div class="text-muted-foreground">Avaliação média</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TestimonialsSection -->
+
+    <!-- Action Section -->
+    <!-- @COMPONENT: CTASection [final call-to-action with trial offer] -->
+    <section class="section-spacing bg-primary text-primary-foreground">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                Comece hoje mesmo e veja como é fácil controlar seu negócio
+            </h2>
+            <p class="text-xl opacity-90 mb-8">
+                Teste grátis por 30 dias, sem compromisso. Configure em minutos e comece a vender agora mesmo.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <button class="bg-background text-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-muted transition-colors">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Quero testar grátis agora
+                </button>
+                <button class="border border-primary-foreground/20 text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-foreground/10 transition-colors">
+                    <i class="fas fa-phone mr-2"></i>
+                    Falar com consultor
+                </button>
+            </div>
+            
+            <div class="flex flex-wrap gap-6 justify-center text-sm opacity-80">
+                <div class="flex items-center">
+                    <i class="fas fa-check mr-2"></i>
+                    <span>30 dias grátis</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-check mr-2"></i>
+                    <span>Sem compromisso</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-check mr-2"></i>
+                    <span>Suporte incluído</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-check mr-2"></i>
+                    <span>Configuração gratuita</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CTASection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [links, contact info, and social media] -->
+    <footer id="contato" class="bg-muted text-muted-foreground py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-foreground mb-4">GT SYSTEM</div>
+                    <p class="mb-4">
+                        O sistema de vendas mais completo para pequenas e médias empresas.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-foreground font-semibold mb-4">Produto</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-primary transition-colors">Funcionalidades</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Preços</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Demonstração</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Downloads</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-foreground font-semibold mb-4">Suporte</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-primary transition-colors">Central de Ajuda</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Documentação</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Contato</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">WhatsApp</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-foreground font-semibold mb-4">Empresa</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-primary transition-colors">Sobre nós</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Carreiras</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2024 GT SYSTEM. Todos os direitos reservados.</p>
+                <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                    <span class="flex items-center">
+                        <i class="fas fa-phone mr-2"></i>
+                        (11) 9999-9999
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-envelope mr-2"></i>
+                        contato@gtsystem.com.br
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // Smooth scrolling for navigation links
+        (function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        })();
+
+        // Mobile menu toggle (basic implementation)
+        (function() {
+            // TODO: Implement mobile menu functionality
+            console.log('Mobile menu functionality to be implemented');
+        })();
+
+        // CTA button click tracking
+        (function() {
+            document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    // TODO: Implement analytics tracking and lead capture
+                    console.log('CTA clicked:', this.textContent.trim());
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
